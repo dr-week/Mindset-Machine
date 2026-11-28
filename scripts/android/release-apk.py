@@ -70,14 +70,31 @@ def main() -> int:
         print(f"[ERROR] Expected APK not found at: {built_apk}")
         return 1
 
-    # Optional Step 3b: Sign APK if keystore env vars are provided
+    # Optional Step 3b: Sign APK (use provided keystore or generate fallback keystore so APK is always installable)
     keystore_path = os.environ.get("ANDROID_KEYSTORE_PATH", "").strip()
-    keystore_pass = os.environ.get("ANDROID_KEYSTORE_PASSWORD", "").strip()
-    key_alias = os.environ.get("ANDROID_KEY_ALIAS", "").strip()
-    key_pass = os.environ.get("ANDROID_KEY_PASSWORD", keystore_pass).strip()
+    keystore_pass = os.environ.get("ANDROID_KEYSTORE_PASSWORD", "").strip() or "mindset123"
+    key_alias = os.environ.get("ANDROID_KEY_ALIAS", "").strip() or "mindset"
+    key_pass = os.environ.get("ANDROID_KEY_PASSWORD", "").strip() or keystore_pass
+
+    if not keystore_path or not Path(keystore_path).exists():
+        fallback_ks = ANDROID_DIR / "app" / "release-fallback.keystore"
+        if not fallback_ks.exists():
+            print("[INFO] No release keystore provided; generating fallback keystore for APK signing...")
+            run_cmd([
+                "keytool", "-genkeypair", "-v",
+                "-keystore", str(fallback_ks),
+                "-alias", key_alias,
+                "-keyalg", "RSA",
+                "-keysize", "2048",
+                "-validity", "10000",
+                "-storepass", keystore_pass,
+                "-keypass", key_pass,
+                "-dname", "CN=Mindset Machine, OU=Mobile, O=DangerLabs, L=SF, ST=CA, C=US",
+            ])
+        keystore_path = str(fallback_ks)
 
     apk_to_package = built_apk
-    if keystore_path and Path(keystore_path).exists() and keystore_pass and key_alias:
+    if keystore_path and Path(keystore_path).exists():
         signed_apk = ANDROID_DIR / "app/build/outputs/apk/release/app-release-signed.apk"
         apksigner = shutil.which("apksigner")
         if apksigner:
