@@ -32,6 +32,25 @@ jobs:
         run: |
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
+      - name: Package OTA Web Bundle & Manifest
+        run: |
+          mkdir -p dist/download
+          (cd dist && zip -rq download/dist-bundle.zip . -x "download/*")
+          SHA256=$(sha256sum dist/download/dist-bundle.zip | awk '{print $1}')
+          PKG_VER=$(node -p "require('./package.json').version")
+          OTA_VER="${PKG_VER}"
+          if [ "$OTA_VER" = "0.0.0" ]; then
+            OTA_VER="0.1.${{ github.run_number }}"
+          fi
+          RELEASED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          cat <<EOF > dist/download/ota-manifest.json
+          {
+            "version": "${OTA_VER}",
+            "url": "https://dr-week.github.io/Mindset-Machine/download/dist-bundle.zip",
+            "sha256": "${SHA256}",
+            "releasedAt": "${RELEASED_AT}"
+          }
+          EOF
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

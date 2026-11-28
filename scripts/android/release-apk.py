@@ -70,6 +70,44 @@ def main() -> int:
         print(f"[ERROR] Expected APK not found at: {built_apk}")
         return 1
 
+    # Optional Step 3b: Sign APK if keystore env vars are provided
+    keystore_path = os.environ.get("ANDROID_KEYSTORE_PATH", "").strip()
+    keystore_pass = os.environ.get("ANDROID_KEYSTORE_PASSWORD", "").strip()
+    key_alias = os.environ.get("ANDROID_KEY_ALIAS", "").strip()
+    key_pass = os.environ.get("ANDROID_KEY_PASSWORD", keystore_pass).strip()
+
+    apk_to_package = built_apk
+    if keystore_path and Path(keystore_path).exists() and keystore_pass and key_alias:
+        signed_apk = ANDROID_DIR / "app/build/outputs/apk/release/app-release-signed.apk"
+        apksigner = shutil.which("apksigner")
+        if apksigner:
+            sign_cmd = [
+                apksigner, "sign",
+                "--ks", keystore_path,
+                "--ks-pass", f"pass:{keystore_pass}",
+                "--ks-key-alias", key_alias,
+                "--key-pass", f"pass:{key_pass}",
+                "--out", str(signed_apk),
+                str(built_apk),
+            ]
+            if run_cmd(sign_cmd) == 0 and signed_apk.exists():
+                apk_to_package = signed_apk
+                print("[INFO] APK signed with apksigner.")
+        else:
+            shutil.copyfile(built_apk, signed_apk)
+            jarsigner_cmd = [
+                "jarsigner", "-verbose",
+                "-sigalg", "SHA256withRSA",
+                "-digestalg", "SHA-256",
+                "-keystore", keystore_path,
+                "-storepass", keystore_pass,
+                "-keypass", key_pass,
+                str(signed_apk), key_alias,
+            ]
+            if run_cmd(jarsigner_cmd) == 0:
+                apk_to_package = signed_apk
+                print("[INFO] APK signed with jarsigner.")
+
     # Step 4: Staging release artifacts and checksums
     print("\n[4/4] Packaging Release Artifacts & SHA-256 Checksums...")
     PUBLIC_DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
@@ -78,8 +116,8 @@ def main() -> int:
     target_public_apk = PUBLIC_DOWNLOAD_DIR / "mindset-machine-release.apk"
     target_dist_apk = DIST_RELEASE_DIR / "mindset-machine-release.apk"
 
-    shutil.copyfile(built_apk, target_public_apk)
-    shutil.copyfile(built_apk, target_dist_apk)
+    shutil.copyfile(apk_to_package, target_public_apk)
+    shutil.copyfile(apk_to_package, target_dist_apk)
 
     size_bytes = target_public_apk.stat().st_size
     size_mb = round(size_bytes / (1024 * 1024), 2)

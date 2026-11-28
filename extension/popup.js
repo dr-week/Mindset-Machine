@@ -148,4 +148,35 @@ document.getElementById('add-task-form').addEventListener('submit', (e) => {
   })
 })
 
-document.addEventListener('DOMContentLoaded', render)
+const EXTENSION_METADATA_URL = 'https://dr-week.github.io/Mindset-Machine/download/extension-metadata.json'
+const EXTENSION_ZIP_URL = 'https://dr-week.github.io/Mindset-Machine/download/mindset-machine-extension.zip'
+
+async function checkExtensionUpdate() {
+  try {
+    const res = await fetch(`${EXTENSION_METADATA_URL}?t=${Date.now()}`, { cache: 'no-store' })
+    if (!res.ok) return
+    const meta = await res.json()
+    const localVer = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest)
+      ? chrome.runtime.getManifest().version
+      : '1.0.0'
+    if (meta.version && meta.version !== localVer) {
+      const footer = document.querySelector('.popup-footer')
+      if (footer && !document.getElementById('ext-update-link')) {
+        const link = document.createElement('a')
+        link.id = 'ext-update-link'
+        link.href = EXTENSION_ZIP_URL
+        link.target = '_blank'
+        link.textContent = `Update v${meta.version} ↗`
+        link.style.cssText = 'color:#ff7a45;font-weight:700;margin-left:8px;text-decoration:none;'
+        footer.appendChild(link)
+      }
+    }
+  } catch {
+    // Offline or metadata unavailable
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  render()
+  void checkExtensionUpdate()
+})

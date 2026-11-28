@@ -11,6 +11,7 @@ import { useUiStore } from '@/store/ui'
 import { getGeminiApiKey, setGeminiApiKey } from '@/services/ai/geminiClient'
 import HybridStorageSettings from '@/components/settings/HybridStorageSettings.vue'
 import ApiConnectionsList from '@/components/settings/ApiConnectionsList.vue'
+import AppUpdatesPanel from '@/components/settings/AppUpdatesPanel.vue'
 
 defineProps<{ open: boolean }>()
 
@@ -66,6 +67,9 @@ function handleSaveGeminiKey(): void {
 
           <!-- API Connections & Department Telemetry -->
           <ApiConnectionsList />
+
+          <!-- App Updates (OTA, APK, Web) -->
+          <AppUpdatesPanel />
         </aside>
       </div>
     </Transition>
