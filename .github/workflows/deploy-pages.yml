@@ -35,6 +35,7 @@ jobs:
       - name: Package OTA Web Bundle & Manifest
         run: |
           mkdir -p dist/download
+          rm -f dist/download/dist-bundle.zip
           (cd dist && zip -rq download/dist-bundle.zip . -x "download/*")
           SHA256=$(sha256sum dist/download/dist-bundle.zip | awk '{print $1}')
           PKG_VER=$(node -p "require('./package.json').version")
