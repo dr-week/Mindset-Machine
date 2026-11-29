@@ -15,6 +15,29 @@ export interface GisTokenResponse {
   error?: string
 }
 
+const GIS_SCOPES = [
+  'openid',
+  'email',
+  'profile',
+  DRIVE_FILE_SCOPE,
+  'https://www.googleapis.com/auth/tasks.readonly',
+].join(' ')
+
+async function ensureGisLoaded(): Promise<any> {
+  const win = window as unknown as { google?: { accounts?: { oauth2?: any } } }
+  if (win.google?.accounts?.oauth2) return win.google.accounts.oauth2
+  if (typeof document === 'undefined') return null
+  await new Promise<void>((resolve) => {
+    const s = document.createElement('script')
+    s.src = 'https://accounts.google.com/gsi/client'
+    s.async = true
+    s.onload = () => resolve()
+    s.onerror = () => resolve()
+    document.head.appendChild(s)
+  })
+  return win.google?.accounts?.oauth2 ?? null
+}
+
 export class GisAuthClient {
   private token: string | null = null
   private expiresAt: number = 0
@@ -55,23 +78,22 @@ export class GisAuthClient {
   public async requestAccessToken(clientIdOverride?: string): Promise<string> {
     const clientId = clientIdOverride || this.getStoredClientId()
     if (!clientId) {
-      throw new Error('Google Client ID is required. Please set it in Settings.')
+      throw new Error('Google Client ID is required. Enter it in Profile -> Google Account.')
     }
 
-    // 1. If GIS script is loaded in window
-    const gAccounts = (window as unknown as { google?: { accounts?: { oauth2?: any } } })?.google?.accounts?.oauth2
+    const gAccounts = await ensureGisLoaded()
     if (gAccounts) {
       return new Promise((resolve, reject) => {
         const client = gAccounts.initTokenClient({
           client_id: clientId,
-          scope: DRIVE_FILE_SCOPE,
+          scope: GIS_SCOPES,
           callback: (resp: GisTokenResponse) => {
             if (resp.error) return reject(new Error(resp.error))
             this.setAccessToken(resp.access_token, resp.expires_in || 3600)
             resolve(resp.access_token)
           },
         })
-        client.requestAccessToken({ prompt: '' })
+        client.requestAccessToken({ prompt: 'select_account' })
       })
     }
 

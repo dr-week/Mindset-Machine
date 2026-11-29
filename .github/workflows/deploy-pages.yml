@@ -28,6 +28,7 @@ jobs:
         run: npm run build-only
         env:
           GITHUB_PAGES: 'true'
+          VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
       - name: SPA fallback + no-jekyll
         run: |
           cp dist/index.html dist/404.html
