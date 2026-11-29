@@ -8,7 +8,7 @@ import { ref } from 'vue'
 import { X, Cloud, HeartPulse, Sparkles } from 'lucide-vue-next'
 import { useTasksStore } from '@/store/tasks'
 import { useUiStore } from '@/store/ui'
-import { getGeminiApiKey, setGeminiApiKey } from '@/services/ai/geminiClient'
+import { getGeminiApiKey, setGeminiApiKey, testGeminiConnection } from '@/services/ai/geminiClient'
 import HybridStorageSettings from '@/components/settings/HybridStorageSettings.vue'
 import ApiConnectionsList from '@/components/settings/ApiConnectionsList.vue'
 import AppUpdatesPanel from '@/components/settings/AppUpdatesPanel.vue'
@@ -19,11 +19,19 @@ const tasksStore = useTasksStore()
 const uiStore = useUiStore()
 const geminiKey = ref(getGeminiApiKey())
 const savedKeyNotice = ref(false)
+const geminiTestStatus = ref('')
 
 function handleSaveGeminiKey(): void {
   setGeminiApiKey(geminiKey.value)
   savedKeyNotice.value = true
   setTimeout(() => { savedKeyNotice.value = false }, 2500)
+}
+
+async function handleTestGeminiKey(): Promise<void> {
+  setGeminiApiKey(geminiKey.value)
+  geminiTestStatus.value = 'Testing...'
+  const res = await testGeminiConnection()
+  geminiTestStatus.value = res.message
 }
 </script>
 
@@ -62,6 +70,10 @@ function handleSaveGeminiKey(): void {
               <button @click="handleSaveGeminiKey" class="btn-outline" type="button">
                 {{ savedKeyNotice ? 'Saved Key!' : 'Save Gemini Key' }}
               </button>
+              <button @click="handleTestGeminiKey" class="btn-outline" type="button">
+                Test Gemini Connection
+              </button>
+              <span v-if="geminiTestStatus" style="font-size: 11px; color: #ff7a45;">{{ geminiTestStatus }}</span>
             </div>
           </section>
 

@@ -22,6 +22,18 @@ export function setGeminiApiKey(key: string): void {
   saveToStorage(GEMINI_KEY_STORAGE, key.trim())
 }
 
+export async function testGeminiConnection(): Promise<{ ok: boolean; message: string }> {
+  const apiKey = getGeminiApiKey()
+  if (!apiKey) return { ok: false, message: 'No Gemini API key saved.' }
+  const res = await callGeminiJson<{ status: string }>(
+    'Return strict JSON: {"status": "ok"}',
+    'Ping'
+  )
+  return res?.status === 'ok'
+    ? { ok: true, message: 'Gemini 2.5 Flash connected!' }
+    : { ok: false, message: 'Connection failed. Check API key.' }
+}
+
 export async function callGeminiJson<T>(systemInstruction: string, userPrompt: string): Promise<T | null> {
   const apiKey = getGeminiApiKey()
   if (!apiKey) return null
