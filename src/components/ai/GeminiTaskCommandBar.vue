@@ -23,7 +23,7 @@ async function handleRun(): Promise<void> {
 </script>
 
 <template>
-  <section class="gemini-cmd-bar">
+  <section class="gemini-cmd-bar zuari-glass-surface zuari-gradient-indigo">
     <form class="cmd-form" @submit.prevent="handleRun">
       <Sparkles :size="15" class="cmd-icon" />
       <input

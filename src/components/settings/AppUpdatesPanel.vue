@@ -73,7 +73,7 @@ async function handleInstallApk(): Promise<void> {
 </script>
 
 <template>
-  <section class="drawer-box">
+  <section class="drawer-box zuari-glass-surface zuari-gradient-cyan">
     <div class="box-label"><DownloadCloud :size="13" /><span>APP UPDATES</span></div>
     <div class="version-row">
       <span>Web: v{{ webVersion }}</span>

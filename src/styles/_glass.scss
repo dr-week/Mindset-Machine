@@ -1,0 +1,30 @@
+@keyframes zuariGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.zuari-glass-surface {
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background-size: 200% 200%;
+  animation: zuariGradientShift 14s ease infinite;
+}
+
+.zuari-gradient-ember {
+  background-image: linear-gradient(135deg, rgba(255, 87, 34, 0.14), rgba(18, 18, 28, 0.72), rgba(255, 138, 80, 0.1));
+}
+
+.zuari-gradient-indigo {
+  background-image: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(16, 18, 30, 0.74), rgba(168, 85, 247, 0.11));
+}
+
+.zuari-gradient-emerald {
+  background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.13), rgba(14, 20, 26, 0.74), rgba(6, 182, 212, 0.1));
+}
+
+.zuari-gradient-cyan {
+  background-image: linear-gradient(135deg, rgba(56, 189, 248, 0.13), rgba(15, 18, 28, 0.74), rgba(99, 102, 241, 0.1));
+}

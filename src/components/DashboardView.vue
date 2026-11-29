@@ -47,11 +47,11 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
     <GeminiTaskCommandBar />
     <Transition name="mm-fade" mode="out-in">
       <main v-if="tasksStore.currentTab === 'dashboard'" key="cockpit" class="bento-grid">
-        <HunterDirectiveCard class="bento-col-7" />
-        <VelocityCard class="bento-col-5" />
-        <ExecutionQueueCard ref="executionQueueRef" class="bento-col-7" />
-        <VisionDirectivesCard class="bento-col-5" />
-        <AiSuggestionsCard class="bento-col-12" />
+        <HunterDirectiveCard class="bento-col-7 zuari-glass-surface zuari-gradient-ember" />
+        <VelocityCard class="bento-col-5 zuari-glass-surface zuari-gradient-cyan" />
+        <ExecutionQueueCard ref="executionQueueRef" class="bento-col-7 zuari-glass-surface zuari-gradient-indigo" />
+        <VisionDirectivesCard class="bento-col-5 zuari-glass-surface zuari-gradient-emerald" />
+        <AiSuggestionsCard class="bento-col-12 zuari-glass-surface zuari-gradient-indigo" />
       </main>
       <main v-else-if="tasksStore.currentTab === 'ai'"        key="ai"        class="view-canvas"><AssistantView /></main>
       <main v-else-if="tasksStore.currentTab === 'tasks'"     key="tasks"     class="view-canvas"><TasksView /></main>
