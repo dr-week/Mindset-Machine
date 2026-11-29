@@ -25,6 +25,9 @@ export class GoogleAuthService {
 
   constructor() {
     this.currentUser = loadFromStorage<GoogleUserProfile | null>(AUTH_STORAGE_KEY, null)
+    if (this.currentUser?.email) {
+      setActiveUserNamespace(this.currentUser.email)
+    }
   }
 
   public getUser(): GoogleUserProfile | null {

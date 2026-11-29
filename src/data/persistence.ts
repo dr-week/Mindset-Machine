@@ -2,6 +2,7 @@ import { get, set, del } from 'idb-keyval'
 
 const STORAGE_PREFIX = 'mindset_'
 const ACTIVE_USER_KEY = 'mindset_active_user_ns'
+const COOKIE_NAME = 'mindset_user_ns'
 
 export function setActiveUserNamespace(email: string | null): void {
   const ns = email ? email.toLowerCase().replace(/[^a-z0-9]/g, '_') : ''
@@ -9,10 +10,27 @@ export function setActiveUserNamespace(email: string | null): void {
     if (ns) localStorage.setItem(ACTIVE_USER_KEY, ns)
     else localStorage.removeItem(ACTIVE_USER_KEY)
   } catch { /* ignore */ }
+  try {
+    if (typeof document !== 'undefined') {
+      document.cookie = ns
+        ? `${COOKIE_NAME}=${encodeURIComponent(ns)}; path=/; max-age=2592000; SameSite=Lax`
+        : `${COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax`
+    }
+  } catch { /* ignore */ }
 }
 
 export function getActiveUserNamespace(): string {
-  try { return localStorage.getItem(ACTIVE_USER_KEY) || '' } catch { return '' }
+  try {
+    const ls = localStorage.getItem(ACTIVE_USER_KEY)
+    if (ls) return ls
+  } catch { /* ignore */ }
+  try {
+    if (typeof document !== 'undefined') {
+      const m = document.cookie.match(new RegExp(`(?:^|; )${COOKIE_NAME}=([^;]*)`))
+      if (m && m[1]) return decodeURIComponent(m[1])
+    }
+  } catch { /* ignore */ }
+  return ''
 }
 
 export function getScopedKey(key: string): string {
