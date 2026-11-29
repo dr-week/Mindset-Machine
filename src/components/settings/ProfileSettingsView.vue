@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { User, LogIn, LogOut, RefreshCw, Sparkles } from 'lucide-vue-next'
+import { User, LogIn, LogOut, RefreshCw, Sparkles, Info } from 'lucide-vue-next'
+import { CURRENT_APP_VERSION } from '@/services/updater/versionUtils'
 import { useTasksStore } from '@/store/tasks'
 import { gisAuthClient } from '@/services/google/gisAuthClient'
 import { googleAuthService } from '@/services/google/googleAuthService'
@@ -120,6 +121,15 @@ async function handleTestGemini(): Promise<void> {
     </section>
 
     <AppUpdatesPanel />
+
+    <section class="profile-card zuari-glass-surface zuari-gradient-emerald">
+      <div class="card-head"><Info :size="15" /><span>ABOUT</span></div>
+      <div class="user-meta">
+        <strong>Mindset Machine · v{{ CURRENT_APP_VERSION }}</strong>
+        <span>A local-first daily focus &amp; routine app built to turn goals into clear daily action.</span>
+        <span>Built by danger.labs</span>
+      </div>
+    </section>
   </div>
 </template>
 

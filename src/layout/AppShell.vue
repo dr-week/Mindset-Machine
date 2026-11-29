@@ -8,7 +8,6 @@ import { computed } from 'vue'
 import { useBreakpoint } from '@/composables/useBreakpoint'
 import { useUiStore } from '@/store/ui'
 import MobileBottomNav from '@/navigation/MobileBottomNav.vue'
-import MobileTopHeader from '@/navigation/MobileTopHeader.vue'
 import NavOverflowSheet from '@/navigation/NavOverflowSheet.vue'
 import ApexHeaderDock from '@/navigation/ApexHeaderDock.vue'
 import CommandPalette from '@/navigation/CommandPalette.vue'
@@ -34,9 +33,6 @@ const contentStyle = computed(() => ({
   <div class="app-shell">
     <!-- Desktop / Tablet: sticky top header -->
     <ApexHeaderDock v-if="showTopDock" />
-
-    <!-- Mobile: sticky top app bar with safe-area top inset -->
-    <MobileTopHeader v-if="isMobile" />
 
     <!-- Main content container -->
     <main class="shell-content" :style="contentStyle">
