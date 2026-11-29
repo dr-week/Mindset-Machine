@@ -8,10 +8,10 @@ describe('useTasksStore', () => {
     localStorage.clear()
   })
 
-  it('initializes with default goals and tasks', () => {
+  it('initializes with clean empty goals and tasks', () => {
     const store = useTasksStore()
-    expect(store.goals.length).toBeGreaterThan(0)
-    expect(store.tasks.length).toBeGreaterThan(0)
+    expect(store.goals).toEqual([])
+    expect(store.tasks).toEqual([])
     expect(store.currentTab).toBe('dashboard')
   })
 

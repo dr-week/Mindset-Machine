@@ -8,13 +8,9 @@ describe('useTasksStore — Habits & Biometrics', () => {
     localStorage.clear()
   })
 
-  it('initializes with default habits across circadian periods', () => {
+  it('initializes with clean empty habits', () => {
     const store = useTasksStore()
-    expect(store.habits.length).toBeGreaterThan(0)
-    const periods = store.habits.map((h) => h.period)
-    expect(periods).toContain('morning')
-    expect(periods).toContain('afternoon')
-    expect(periods).toContain('evening')
+    expect(store.habits).toEqual([])
   })
 
   it('adds a habit and returns it in the list', () => {
