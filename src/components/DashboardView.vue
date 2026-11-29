@@ -14,6 +14,7 @@ import VelocityCard from '@/components/dashboard/VelocityCard.vue'
 import ExecutionQueueCard from '@/components/dashboard/ExecutionQueueCard.vue'
 import VisionDirectivesCard from '@/components/dashboard/VisionDirectivesCard.vue'
 import AiSuggestionsCard from '@/components/dashboard/AiSuggestionsCard.vue'
+import GeminiTaskCommandBar from '@/components/ai/GeminiTaskCommandBar.vue'
 
 // View tabs
 import ActivityView from '@/components/activity/ActivityView.vue'
@@ -43,6 +44,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 
 <template>
   <div class="dashboard-universe">
+    <GeminiTaskCommandBar />
     <Transition name="mm-fade" mode="out-in">
       <main v-if="tasksStore.currentTab === 'dashboard'" key="cockpit" class="bento-grid">
         <HunterDirectiveCard class="bento-col-7" />

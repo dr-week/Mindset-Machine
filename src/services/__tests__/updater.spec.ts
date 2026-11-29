@@ -56,7 +56,7 @@ describe('Updater Services', () => {
     const triggered = await downloadAndInstallApk(apkCheck.metadata)
     expect(triggered).toBe(true)
     expect(openSpy).toHaveBeenCalledWith(
-      'https://github.com/dr-week/Mindset-Machine/releases/latest/download/mindset-machine-release.apk',
+      'https://github.com/dr-week/Mindset-Machine/releases/download/v1.2.0/mindset-machine-release.apk',
       '_system'
     )
   })
