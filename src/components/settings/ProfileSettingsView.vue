@@ -90,10 +90,10 @@ async function handleTestGemini(): Promise<void> {
           <span>{{ user.email }}</span>
         </div>
       </div>
-      <p v-else class="muted">Sign in to sync tasks &amp; routine with Google Drive.</p>
+      <p v-else class="muted">Sign up or sign in with Google to get your own private workspace &amp; Drive sync.</p>
       <div class="btn-row">
         <button v-if="!user" @click="handleGoogleLogin" class="btn-accent" type="button">
-          <LogIn :size="13" /><span>Sign in with Google</span>
+          <LogIn :size="13" /><span>Sign up / Sign in with Google</span>
         </button>
         <template v-else>
           <button @click="handleSyncNow" class="btn-outline" type="button">

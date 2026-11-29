@@ -1,6 +1,25 @@
 import { get, set, del } from 'idb-keyval'
 
 const STORAGE_PREFIX = 'mindset_'
+const ACTIVE_USER_KEY = 'mindset_active_user_ns'
+
+export function setActiveUserNamespace(email: string | null): void {
+  const ns = email ? email.toLowerCase().replace(/[^a-z0-9]/g, '_') : ''
+  try {
+    if (ns) localStorage.setItem(ACTIVE_USER_KEY, ns)
+    else localStorage.removeItem(ACTIVE_USER_KEY)
+  } catch { /* ignore */ }
+}
+
+export function getActiveUserNamespace(): string {
+  try { return localStorage.getItem(ACTIVE_USER_KEY) || '' } catch { return '' }
+}
+
+export function getScopedKey(key: string): string {
+  if (key === 'google_user_profile') return `${STORAGE_PREFIX}${key}`
+  const ns = getActiveUserNamespace()
+  return ns ? `${STORAGE_PREFIX}u_${ns}_${key}` : `${STORAGE_PREFIX}${key}`
+}
 
 function isIndexedDBAvailable(): boolean {
   return typeof window !== 'undefined' && typeof indexedDB !== 'undefined' && indexedDB !== null
@@ -12,7 +31,7 @@ function isIndexedDBAvailable(): boolean {
  * falling back to synchronous localStorage if IndexedDB is unavailable in current context.
  */
 export async function loadFromStorageAsync<T>(key: string, defaultValue: T): Promise<T> {
-  const fullKey = `${STORAGE_PREFIX}${key}`
+  const fullKey = getScopedKey(key)
   if (isIndexedDBAvailable()) {
     try {
       const idbValue = await get<T>(fullKey)
@@ -35,46 +54,27 @@ export async function loadFromStorageAsync<T>(key: string, defaultValue: T): Pro
 }
 
 export async function saveToStorageAsync<T>(key: string, value: T): Promise<void> {
-  const fullKey = `${STORAGE_PREFIX}${key}`
-  // 1. Asynchronously persist to IndexedDB if environment supports it
+  const fullKey = getScopedKey(key)
   if (isIndexedDBAvailable()) {
-    try {
-      await set(fullKey, value)
-    } catch {
-      // ignore
-    }
+    try { await set(fullKey, value) } catch { /* ignore */ }
   }
-
-  // 2. Synchronize to localStorage as secondary backup
-  try {
-    localStorage.setItem(fullKey, JSON.stringify(value))
-  } catch {
-    // quota exceeded or private mode
-  }
+  try { localStorage.setItem(fullKey, JSON.stringify(value)) } catch { /* ignore */ }
 }
 
 export async function clearStorageAsync(): Promise<void> {
   const keys = ['tasks', 'goals', 'aiSuggestedTasks', 'aiMotivation']
   for (const k of keys) {
+    const fullKey = getScopedKey(k)
     if (isIndexedDBAvailable()) {
-      try {
-        await del(`${STORAGE_PREFIX}${k}`)
-      } catch {
-        // ignore
-      }
+      try { await del(fullKey) } catch { /* ignore */ }
     }
-    try {
-      localStorage.removeItem(`${STORAGE_PREFIX}${k}`)
-    } catch {
-      // ignore
-    }
+    try { localStorage.removeItem(fullKey) } catch { /* ignore */ }
   }
 }
 
-// Synchronous load used during immediate Pinia store hydration
 export function loadFromStorage<T>(key: string, defaultValue: T): T {
   try {
-    const raw = localStorage.getItem(`${STORAGE_PREFIX}${key}`)
+    const raw = localStorage.getItem(getScopedKey(key))
     if (raw === null) return defaultValue
     return JSON.parse(raw) as T
   } catch {
@@ -83,17 +83,13 @@ export function loadFromStorage<T>(key: string, defaultValue: T): T {
 }
 
 export function saveToStorage<T>(key: string, value: T): void {
+  const fullKey = getScopedKey(key)
   try {
-    localStorage.setItem(`${STORAGE_PREFIX}${key}`, JSON.stringify(value))
+    localStorage.setItem(fullKey, JSON.stringify(value))
   } catch (err) {
     console.error(`Failed to save ${key} to localStorage:`, err)
   }
-
   if (isIndexedDBAvailable()) {
-    try {
-      void set(`${STORAGE_PREFIX}${key}`, value).catch(() => {})
-    } catch {
-      // ignore in test runners without indexedDB
-    }
+    try { void set(fullKey, value).catch(() => {}) } catch { /* ignore */ }
   }
 }

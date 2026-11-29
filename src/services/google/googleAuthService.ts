@@ -4,7 +4,7 @@
  * and Google Fit REST API (steps, sleep, resting heart rate).
  */
 import type { GoogleUserProfile } from '@/types/mindset'
-import { loadFromStorage, saveToStorage } from '@/data/persistence'
+import { loadFromStorage, saveToStorage, setActiveUserNamespace } from '@/data/persistence'
 
 const AUTH_STORAGE_KEY = 'google_user_profile'
 
@@ -78,12 +78,14 @@ export class GoogleAuthService {
     }
 
     this.currentUser = profile
+    setActiveUserNamespace(profile.email)
     saveToStorage(AUTH_STORAGE_KEY, profile)
     return profile
   }
 
   public signOut(): void {
     this.currentUser = null
+    setActiveUserNamespace(null)
     saveToStorage(AUTH_STORAGE_KEY, null)
   }
 }
