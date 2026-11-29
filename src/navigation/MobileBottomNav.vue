@@ -6,7 +6,7 @@
  */
 import { computed } from 'vue'
 import { EllipsisVertical } from 'lucide-vue-next'
-import { PRIMARY_TABS } from '@/navigation/navConfig'
+import { PRIMARY_TABS, SECONDARY_TABS } from '@/navigation/navConfig'
 import { useTasksStore } from '@/store/tasks'
 import { useUiStore } from '@/store/ui'
 
@@ -43,6 +43,7 @@ function selectTab(key: Parameters<typeof tasksStore.setTab>[0]) {
 
     <!-- More button → overflow sheet -->
     <button
+      v-if="SECONDARY_TABS.length > 0"
       class="nav-tab"
       :class="{ active: isMoreActive }"
       @click="uiStore.toggleNavSheet()"

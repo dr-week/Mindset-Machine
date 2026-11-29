@@ -24,7 +24,7 @@ import GoalsView from '@/components/goals/GoalsView.vue'
 import TimetableView from '@/components/timetable/TimetableView.vue'
 import HabitsView from '@/components/habits/HabitsView.vue'
 import NotesView from '@/components/notes/NotesView.vue'
-import VaultView from '@/components/vault/VaultView.vue'
+import ProfileSettingsView from '@/components/settings/ProfileSettingsView.vue'
 import AssistantView from '@/components/assistant/AssistantView.vue'
 
 const tasksStore = useTasksStore()
@@ -61,7 +61,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
       <main v-else-if="tasksStore.currentTab === 'timetable'" key="timetable" class="view-canvas"><TimetableView /></main>
       <main v-else-if="tasksStore.currentTab === 'habits'"    key="habits"    class="view-canvas"><HabitsView /></main>
       <main v-else-if="tasksStore.currentTab === 'notes'"     key="notes"     class="view-canvas"><NotesView /></main>
-      <main v-else-if="tasksStore.currentTab === 'database'"  key="database"  class="view-canvas"><VaultView /></main>
+      <main v-else-if="tasksStore.currentTab === 'database'"  key="database"  class="view-canvas"><ProfileSettingsView /></main>
     </Transition>
 
     <UndoToastNotification

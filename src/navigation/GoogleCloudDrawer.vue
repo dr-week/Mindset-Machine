@@ -68,9 +68,6 @@ async function handleTestGeminiKey(): Promise<void> {
             </div>
           </section>
 
-          <!-- API Connections & Department Telemetry -->
-          <ApiConnectionsList />
-
           <!-- App Updates (OTA, APK, Web) -->
           <AppUpdatesPanel />
         </aside>
