@@ -5,6 +5,7 @@ import { useTasksStore } from '@/store/tasks'
 import { gisAuthClient } from '@/services/google/gisAuthClient'
 import { googleAuthService } from '@/services/google/googleAuthService'
 import { storageManager } from '@/services/storage/storageManager'
+import { pullGoogleTasks } from '@/services/google/googleTasksSync'
 import { getGeminiApiKey, setGeminiApiKey, testGeminiConnection } from '@/services/ai/geminiClient'
 import AppUpdatesPanel from './AppUpdatesPanel.vue'
 
@@ -50,6 +51,21 @@ async function handleSyncNow(): Promise<void> {
   syncStatus.value = res.success ? 'Synced to Drive' : 'Sync failed'
 }
 
+async function handlePullGoogleTasks(): Promise<void> {
+  const token = user.value?.accessToken || gisAuthClient.getAccessToken()
+  if (!token) { syncStatus.value = 'Sign in with Google first'; return }
+  syncStatus.value = 'Pulling Google Tasks...'
+  const items = await pullGoogleTasks(token)
+  let added = 0
+  for (const item of items) {
+    if (!tasksStore.tasks.some((t) => t.title === item.title)) {
+      tasksStore.addTask(item.title, 'medium', 'flow')
+      added += 1
+    }
+  }
+  syncStatus.value = added > 0 ? `Imported ${added} Google Tasks` : 'No new Google Tasks'
+}
+
 function handleSaveGemini(): void {
   setGeminiApiKey(geminiKey.value)
   geminiStatus.value = 'Saved!'
@@ -81,6 +97,9 @@ async function handleTestGemini(): Promise<void> {
         <template v-else>
           <button @click="handleSyncNow" class="btn-outline" type="button">
             <RefreshCw :size="13" /><span>Sync Now</span>
+          </button>
+          <button @click="handlePullGoogleTasks" class="btn-outline" type="button">
+            <span>Pull Google Tasks</span>
           </button>
           <button @click="handleGoogleLogout" class="btn-outline" type="button">
             <LogOut :size="13" /><span>Sign Out</span>

@@ -47,6 +47,17 @@ export function createBackendServer() {
       return sendJson(res, 200, { ok: true, service: 'mindset-backend', tasksCount: store.tasks.length })
     }
 
+    if (req.method === 'GET' && url.pathname === '/openapi.json') {
+      return sendJson(res, 200, {
+        openapi: '3.1.0',
+        info: { title: 'Mindset Machine API', version: '1.0.0' },
+        paths: {
+          '/api/tasks': { get: { summary: 'List tasks' }, post: { summary: 'Create task' } },
+          '/api/sync': { post: { summary: 'LWW sync tasks' } },
+        },
+      })
+    }
+
     if (req.method === 'GET' && url.pathname === '/api/tasks') {
       return sendJson(res, 200, { tasks: store.tasks, updatedAt: store.updatedAt })
     }
