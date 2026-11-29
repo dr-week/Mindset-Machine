@@ -24,8 +24,18 @@ def main() -> int:
     data["version"] = version
     PKG.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
+    gradle_file = ROOT / "android" / "app" / "build.gradle"
+    if gradle_file.exists():
+        import re
+        text = gradle_file.read_text(encoding="utf-8")
+        m = re.search(r"versionCode\s+(?:\([^)]*\)|(\d+))", text)
+        next_code = (int(m.group(1)) + 1) if (m and m.group(1)) else 2
+        text = re.sub(r"versionCode\s+[^\n]+", f"versionCode {next_code}", text, count=1)
+        text = re.sub(r"versionName\s+[^\n]+", f'versionName "{version}"', text, count=1)
+        gradle_file.write_text(text, encoding="utf-8")
+
     tag = f"v{version}"
-    if run(["git", "add", "package.json"]) != 0:
+    if run(["git", "add", "package.json", "android/app/build.gradle"]) != 0:
         return 1
     if run(["git", "commit", "-m", f"chore(release): {tag}"]) != 0:
         return 1

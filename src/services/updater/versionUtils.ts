@@ -5,7 +5,7 @@ export const APK_METADATA_URL =
   'https://dr-week.github.io/Mindset-Machine/download/release-metadata.json'
 
 export const APK_DOWNLOAD_URL =
-  'https://dr-week.github.io/Mindset-Machine/download/mindset-machine-release.apk'
+  'https://github.com/dr-week/Mindset-Machine/releases/latest/download/mindset-machine-release.apk'
 
 export const CURRENT_APP_VERSION =
   (import.meta.env.VITE_APP_VERSION as string | undefined) || '0.0.0'
