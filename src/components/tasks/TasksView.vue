@@ -86,8 +86,8 @@ const completedCount = computed(() => tasksStore.completedTasks.length)
 </template>
 
 <style scoped>
-.tasks-view { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.25rem 1.5rem; }
-@media (max-width: 680px) { .tasks-view { padding: 1rem 0.85rem; } }
+.tasks-view { display: flex; flex-direction: column; gap: 0.9rem; padding: 1rem 1.1rem; width: 100%; max-width: 100%; margin: 0 auto; box-sizing: border-box; }
+@media (max-width: 680px) { .tasks-view { padding: 0.85rem 0.75rem; gap: 0.75rem; } }
 .tasks-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .header-left { display: flex; align-items: center; gap: 0.85rem; }
 .glyph-pill {

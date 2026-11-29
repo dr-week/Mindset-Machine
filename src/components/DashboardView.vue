@@ -80,22 +80,20 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 16px;
-  max-width: var(--mm-content-max-w, 1360px);
+  max-width: v-bind(containerMaxWidth);
   width: 100%;
   margin: 0 auto;
-  padding: 20px 24px 60px;
+  padding: 14px 0 60px;
   box-sizing: border-box;
 
   @media (max-width: 899px) {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 520px;
     gap: 10px;
-    padding: 10px 12px calc(76px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 0 calc(76px + env(safe-area-inset-bottom, 0px));
   }
 
   @media (max-width: 960px) and (orientation: landscape) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 860px;
     gap: 12px;
   }
 }
@@ -117,7 +115,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
   max-width: v-bind(containerMaxWidth);
   width: 100%;
   margin: 0 auto;
-  padding: 16px 14px 60px;
+  padding: 14px 0 60px;
   box-sizing: border-box;
   flex: 1;
 
