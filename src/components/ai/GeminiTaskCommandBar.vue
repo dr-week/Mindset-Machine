@@ -30,7 +30,7 @@ async function handleRun(): Promise<void> {
         v-model="prompt"
         type="text"
         class="cmd-input"
-        placeholder="Ask Gemini: 'Complete workout & add Review PR with 2 steps'"
+        placeholder="Ask Gemini to add, complete, or update tasks..."
         :disabled="running"
       />
       <button type="submit" class="cmd-btn" :disabled="running">

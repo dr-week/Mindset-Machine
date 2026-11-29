@@ -83,7 +83,7 @@ async function handleInstallApk(): Promise<void> {
     <div class="actions-row">
       <button @click="handleCheckUpdates" :disabled="checking" class="btn-outline" type="button">
         <RefreshCw :size="12" />
-        <span>{{ checking ? 'Checking...' : 'Check for Updates' }}</span>
+        <span>{{ checking ? 'Checking' : 'Check' }}</span>
       </button>
       <button v-if="otaManifest" @click="handleInstallOta" class="btn-accent" type="button">
         Install OTA

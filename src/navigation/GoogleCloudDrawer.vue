@@ -43,7 +43,7 @@ async function handleTestGeminiKey(): Promise<void> {
           <header class="drawer-header">
             <div class="header-title">
               <Cloud :size="16" class="text-ember" />
-              <span>Cloud &amp; Storage Architecture</span>
+              <span>Cloud &amp; AI</span>
             </div>
             <button class="btn-close" @click="uiStore.closeCloudDrawer()" aria-label="Close drawer" type="button">
               <X :size="16" />
@@ -68,10 +68,10 @@ async function handleTestGeminiKey(): Promise<void> {
             <div class="auth-form">
               <input v-model="geminiKey" type="password" placeholder="Gemini API Key (AIza...)" class="drawer-input" />
               <button @click="handleSaveGeminiKey" class="btn-outline" type="button">
-                {{ savedKeyNotice ? 'Saved Key!' : 'Save Gemini Key' }}
+                {{ savedKeyNotice ? 'Saved!' : 'Save Key' }}
               </button>
               <button @click="handleTestGeminiKey" class="btn-outline" type="button">
-                Test Gemini Connection
+                Test
               </button>
               <span v-if="geminiTestStatus" style="font-size: 11px; color: #ff7a45;">{{ geminiTestStatus }}</span>
             </div>
