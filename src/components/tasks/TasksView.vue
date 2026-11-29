@@ -6,6 +6,7 @@ import type { EnergyLevel } from '@/types/mindset'
 import TaskCreatorStrip from '@/components/tasks/TaskCreatorStrip.vue'
 import TaskFilterPills from '@/components/tasks/TaskFilterPills.vue'
 import TaskItemCard from '@/components/tasks/TaskItemCard.vue'
+import DailyPlanGeneratorCard from '@/components/ai/DailyPlanGeneratorCard.vue'
 
 const tasksStore = useTasksStore()
 const activeFilter = ref<'all' | 'high' | 'deep' | 'flow' | 'quick' | 'completed'>('all')
@@ -54,6 +55,8 @@ const completedCount = computed(() => tasksStore.completedTasks.length)
         <span class="stat-pill">{{ uncompletedCount }} Active</span>
       </div>
     </div>
+
+    <DailyPlanGeneratorCard />
 
     <TaskCreatorStrip @add-task="handleAddTask" />
 
