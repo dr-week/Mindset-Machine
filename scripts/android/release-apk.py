@@ -101,7 +101,7 @@ def main() -> int:
         keystore_path = str(fallback_ks)
 
     apk_to_package = built_apk
-    if built_apk == unsigned_apk and keystore_path and Path(keystore_path).exists():
+    if built_apk.name == "app-release-unsigned.apk" and keystore_path and Path(keystore_path).exists():
         signed_apk = ANDROID_DIR / "app/build/outputs/apk/release/app-release-signed.apk"
         apksigner = shutil.which("apksigner")
         if apksigner:
