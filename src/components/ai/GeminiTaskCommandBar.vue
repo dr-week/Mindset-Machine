@@ -43,10 +43,10 @@ async function handleRun(): Promise<void> {
 </template>
 
 <style lang="scss" scoped>
-.gemini-cmd-bar { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
-.cmd-form { display: flex; align-items: center; gap: 8px; }
+.gemini-cmd-bar { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; max-width: 100%; box-sizing: border-box; }
+.cmd-form { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .cmd-icon { color: #ff7a45; flex-shrink: 0; }
-.cmd-input { flex: 1; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 8px 10px; color: #fff; font-size: 12px; min-height: 36px; }
+.cmd-input { flex: 1; min-width: 0; width: 100%; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 8px 10px; color: #fff; font-size: 12px; min-height: 36px; box-sizing: border-box; }
 .cmd-btn { display: inline-flex; align-items: center; gap: 5px; background: #ff5722; border: 1px solid #ff7a45; color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 11px; font-weight: 700; cursor: pointer; min-height: 36px; }
 .cmd-feedback { margin: 6px 0 0; font-size: 11px; color: rgba(255, 255, 255, 0.75); }
 </style>
