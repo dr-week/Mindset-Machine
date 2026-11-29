@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Zap, Waves, Coffee } from 'lucide-vue-next'
 import { Check, X } from 'lucide-vue-next'
 import type { Task } from '@/types/mindset'
 
@@ -25,7 +26,10 @@ const emit = defineEmits<{
     </button>
     <span class="task-desc">{{ task.title }}</span>
     <span v-if="task.energy" class="energy-pip" :class="task.energy">
-      {{ task.energy === 'deep' ? '⚡ DEEP' : task.energy === 'flow' ? '🌊 FLOW' : '☕ QUICK' }}
+      <Zap v-if="task.energy === 'deep'" :size="11" />
+      <Waves v-else-if="task.energy === 'flow'" :size="11" />
+      <Coffee v-else :size="11" />
+      {{ task.energy.toUpperCase() }}
     </span>
     <button
       @click="emit('delete', task.id)"

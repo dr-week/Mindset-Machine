@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Zap, Waves, Coffee } from 'lucide-vue-next'
 defineProps<{
   deepCount: number
   flowCount: number

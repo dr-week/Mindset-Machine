@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Zap, Waves, Coffee } from 'lucide-vue-next'
 defineProps<{
   activeFilter: 'all' | 'high' | 'deep' | 'flow' | 'quick'
 }>()
@@ -11,9 +12,9 @@ const emit = defineEmits<{
 <template>
   <div class="filter-pills-row">
     <button type="button" @click="emit('set-filter', 'all')" class="filter-pill" :class="{ active: activeFilter === 'all' }">All</button>
-    <button type="button" @click="emit('set-filter', 'deep')" class="filter-pill deep" :class="{ active: activeFilter === 'deep' }">⚡ Deep</button>
-    <button type="button" @click="emit('set-filter', 'flow')" class="filter-pill flow" :class="{ active: activeFilter === 'flow' }">🌊 Flow</button>
-    <button type="button" @click="emit('set-filter', 'quick')" class="filter-pill quick" :class="{ active: activeFilter === 'quick' }">☕ Quick</button>
+    <button type="button" @click="emit('set-filter', 'deep')" class="filter-pill deep" :class="{ active: activeFilter === 'deep' }"><Zap :size="12" /> Deep</button>
+    <button type="button" @click="emit('set-filter', 'flow')" class="filter-pill flow" :class="{ active: activeFilter === 'flow' }"><Waves :size="12" /> Flow</button>
+    <button type="button" @click="emit('set-filter', 'quick')" class="filter-pill quick" :class="{ active: activeFilter === 'quick' }"><Coffee :size="12" /> Quick</button>
   </div>
 </template>
 

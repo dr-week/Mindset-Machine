@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Zap, Waves, Coffee } from 'lucide-vue-next'
 import { ref } from 'vue'
 import { Flame, Plus } from 'lucide-vue-next'
 import { parseTaskInput } from '@/features/tasks/taskInputParser'
@@ -42,7 +43,9 @@ defineExpose({
       :class="newTaskEnergy"
       :title="`Energy: ${newTaskEnergy}`"
     >
-      <span>{{ newTaskEnergy === 'deep' ? '⚡' : newTaskEnergy === 'flow' ? '🌊' : '☕' }}</span>
+      <Zap v-if="newTaskEnergy === 'deep'" :size="14" />
+      <Waves v-else-if="newTaskEnergy === 'flow'" :size="14" />
+      <Coffee v-else :size="14" />
     </button>
     <button
       type="button"

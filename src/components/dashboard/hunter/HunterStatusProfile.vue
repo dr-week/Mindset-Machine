@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Sword, Zap, Shield, Flame } from 'lucide-vue-next'
 import type { HunterStats } from '@/types/mindset'
 
 defineProps<{
@@ -22,10 +23,10 @@ defineProps<{
         <div class="hunter-xp-fill" :style="{ width: `${stats.xp % 100}%` }"></div>
       </div>
       <div class="hunter-attributes-row">
-        <span class="attr-pip">⚔️ STR <b>{{ stats.strength }}</b></span>
-        <span class="attr-pip">⚡ INT <b>{{ stats.intellect }}</b></span>
-        <span class="attr-pip">🛡️ VIT <b>{{ stats.vitality }}</b></span>
-        <span class="attr-pip">🔥 DIS <b>{{ stats.discipline }}</b></span>
+        <span class="attr-pip"><Sword :size="12" /> STR <b>{{ stats.strength }}</b></span>
+        <span class="attr-pip"><Zap :size="12" /> INT <b>{{ stats.intellect }}</b></span>
+        <span class="attr-pip"><Shield :size="12" /> VIT <b>{{ stats.vitality }}</b></span>
+        <span class="attr-pip"><Flame :size="12" /> DIS <b>{{ stats.discipline }}</b></span>
       </div>
     </div>
   </div>
