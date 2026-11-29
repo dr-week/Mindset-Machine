@@ -53,15 +53,6 @@ async function handleTestGeminiKey(): Promise<void> {
           <!-- Hybrid Storage Architecture Component -->
           <HybridStorageSettings />
 
-          <!-- Subpanel: Google Fit Sync -->
-          <section class="drawer-box">
-            <div class="box-label"><HeartPulse :size="13" /><span>GOOGLE FIT BIOMETRICS</span></div>
-            <div class="fit-row">
-              <span>{{ tasksStore.biometrics.stepCount.toLocaleString() }} steps · {{ tasksStore.biometrics.recoveryScore }}% readiness</span>
-              <button @click="tasksStore.syncGoogleFitMetrics()" class="btn-outline" type="button">Sync Fit</button>
-            </div>
-          </section>
-
           <!-- Subpanel: Gemini 2.5 Flash Key -->
           <section class="drawer-box">
             <div class="box-label"><Sparkles :size="13" /><span>GEMINI 2.5 FLASH ARCHITECT</span></div>

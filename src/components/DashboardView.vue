@@ -51,7 +51,6 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
         <VelocityCard class="bento-col-5 zuari-glass-surface zuari-gradient-cyan" />
         <ExecutionQueueCard ref="executionQueueRef" class="bento-col-7 zuari-glass-surface zuari-gradient-emerald" />
         <VisionDirectivesCard class="bento-col-5 zuari-glass-surface zuari-gradient-amber" />
-        <AiSuggestionsCard class="bento-col-12 zuari-glass-surface zuari-gradient-rose" />
       </main>
       <main v-else-if="tasksStore.currentTab === 'ai'"        key="ai"        class="view-canvas"><AssistantView /></main>
       <main v-else-if="tasksStore.currentTab === 'tasks'"     key="tasks"     class="view-canvas"><TasksView /></main>
