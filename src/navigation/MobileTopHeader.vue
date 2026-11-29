@@ -29,7 +29,7 @@ function openCommandPalette(): void {
         <BrainCircuit :size="16" class="text-ember" />
       </div>
       <div class="tab-crumb">
-        <span class="tab-title">{{ currentTabInfo.label }}</span>
+        <span class="tab-title">Mindset Machine</span>
       </div>
     </div>
 
@@ -42,7 +42,6 @@ function openCommandPalette(): void {
       >
         <Cloud :size="15" />
       </button>
-      <EveningAuditModal />
     </div>
   </header>
 </template>

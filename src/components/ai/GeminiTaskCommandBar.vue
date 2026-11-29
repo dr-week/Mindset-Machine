@@ -43,7 +43,9 @@ async function handleRun(): Promise<void> {
 </template>
 
 <style lang="scss" scoped>
-.gemini-cmd-bar { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; max-width: 100%; box-sizing: border-box; }
+.gemini-cmd-bar { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 10px 12px; margin: 12px auto 0; width: calc(100% - 48px); max-width: var(--mm-content-max-w, 1360px); box-sizing: border-box;
+  @media (max-width: 899px) { width: calc(100% - 24px); max-width: 496px; margin-top: 10px; }
+}
 .cmd-form { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .cmd-icon { color: #ff7a45; flex-shrink: 0; }
 .cmd-input { flex: 1; min-width: 0; width: 100%; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 8px 10px; color: #fff; font-size: 12px; min-height: 36px; box-sizing: border-box; }
