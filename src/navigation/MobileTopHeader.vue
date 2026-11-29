@@ -29,7 +29,6 @@ function openCommandPalette(): void {
         <BrainCircuit :size="16" class="text-ember" />
       </div>
       <div class="tab-crumb">
-        <component :is="currentTabInfo.icon" :size="14" class="tab-icon" />
         <span class="tab-title">{{ currentTabInfo.label }}</span>
       </div>
     </div>
@@ -38,20 +37,12 @@ function openCommandPalette(): void {
       <button
         @click="uiStore.toggleCloudDrawer()"
         class="btn-mobile-search"
-        aria-label="Google Cloud & Gemini Drawer"
+        aria-label="Cloud & AI Drawer"
         type="button"
       >
         <Cloud :size="15" />
       </button>
       <EveningAuditModal />
-      <button
-        @click="openCommandPalette"
-        class="btn-mobile-search"
-        aria-label="Command Palette"
-        type="button"
-      >
-        <Search :size="15" />
-      </button>
     </div>
   </header>
 </template>
