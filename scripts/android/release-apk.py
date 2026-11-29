@@ -55,44 +55,24 @@ def main() -> int:
         print("[ERROR] Capacitor Android sync failed.")
         return 1
 
-    # Step 3: Ensure Keystore & Run Gradle assembleRelease (produces v2/v3 signed APK)
-    print("\n[3/4] Compiling & Signing Release APK via Gradle...")
+    # Step 3: Compile APK via Gradle (assembleRelease if production keystore is set, else assembleDebug)
+    print("\n[3/4] Compiling APK via Gradle...")
     keystore_path = os.environ.get("ANDROID_KEYSTORE_PATH", "").strip()
-    keystore_pass = os.environ.get("ANDROID_KEYSTORE_PASSWORD", "").strip() or "mindset123"
-    key_alias = os.environ.get("ANDROID_KEY_ALIAS", "").strip() or "mindset"
-    key_pass = os.environ.get("ANDROID_KEY_PASSWORD", "").strip() or keystore_pass
-
-    if not keystore_path or not Path(keystore_path).exists():
-        fallback_ks = ANDROID_DIR / "app" / "release-fallback.keystore"
-        if not fallback_ks.exists():
-            print("[INFO] No release keystore provided; generating fallback keystore for APK signing...")
-            run_cmd([
-                "keytool", "-genkeypair", "-v",
-                "-keystore", str(fallback_ks),
-                "-alias", key_alias,
-                "-keyalg", "RSA",
-                "-keysize", "2048",
-                "-validity", "10000",
-                "-storepass", keystore_pass,
-                "-keypass", key_pass,
-                "-dname", "CN=Mindset Machine, OU=Mobile, O=DangerLabs, L=SF, ST=CA, C=US",
-            ])
-        os.environ["ANDROID_KEYSTORE_PATH"] = str(fallback_ks)
-        os.environ.setdefault("ANDROID_KEYSTORE_PASSWORD", keystore_pass)
-        os.environ.setdefault("ANDROID_KEY_ALIAS", key_alias)
-        os.environ.setdefault("ANDROID_KEY_PASSWORD", key_pass)
+    has_prod_ks = bool(keystore_path and Path(keystore_path).exists())
 
     gradlew = ANDROID_DIR / ("gradlew.bat" if platform.system() == "Windows" else "gradlew")
     if platform.system() != "Windows" and gradlew.exists():
         os.chmod(gradlew, 0o755)
 
-    if run_cmd([str(gradlew), "assembleRelease"], cwd=ANDROID_DIR) != 0:
-        print("[ERROR] Gradle assembleRelease failed.")
+    gradle_task = "assembleRelease" if has_prod_ks else "assembleDebug"
+    if run_cmd([str(gradlew), gradle_task], cwd=ANDROID_DIR) != 0:
+        print(f"[ERROR] Gradle {gradle_task} failed.")
         return 1
 
-    signed_gradle_apk = ANDROID_DIR / "app/build/outputs/apk/release/app-release.apk"
-    unsigned_apk = ANDROID_DIR / "app/build/outputs/apk/release/app-release-unsigned.apk"
-    built_apk = signed_gradle_apk if signed_gradle_apk.exists() else unsigned_apk
+    if has_prod_ks:
+        built_apk = ANDROID_DIR / "app/build/outputs/apk/release/app-release.apk"
+    else:
+        built_apk = ANDROID_DIR / "app/build/outputs/apk/debug/app-debug.apk"
     if not built_apk.exists():
         print(f"[ERROR] Expected APK not found at: {built_apk}")
         return 1
