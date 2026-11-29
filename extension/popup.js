@@ -4,19 +4,19 @@ const STORAGE_KEY = 'mindset_extension_tasks'
 const defaultTasks = [
   {
     id: 't-1',
-    title: 'Review Zuari 5-Plane UI System',
+    title: 'Pick top 3 priorities for today',
     completed: false,
     microSteps: [
-      { id: 'ms-1', title: 'Verify Surface & Dock planes', completed: true },
-      { id: 'ms-2', title: 'Confirm Google Cloud Drawer', completed: false }
+      { id: 'ms-1', title: 'Review calendar & deadlines', completed: true },
+      { id: 'ms-2', title: 'Start 45-min focus block', completed: false }
     ]
   },
   {
     id: 't-2',
-    title: 'Test Google Drive LWW Hybrid Sync',
+    title: 'Evening wrap-up & tomorrow plan',
     completed: false,
     microSteps: [
-      { id: 'ms-3', title: 'Verify drive.file folder creation', completed: false }
+      { id: 'ms-3', title: 'Log completed tasks', completed: false }
     ]
   }
 ]

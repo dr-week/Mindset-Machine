@@ -4,39 +4,39 @@ import { createTaskEntity, createGoalEntity } from './factories'
 export * from './seedHabitsTimetable'
 
 export const sampleGoals: Goal[] = [
-  createGoalEntity('Build a high-leverage weekly revenue habit'),
-  createGoalEntity('Launch MINDSET v2 with local-first IndexedDB'),
-  createGoalEntity('Achieve 100% daily monk-mode focus blocks'),
+  createGoalEntity('Complete deep work block every morning'),
+  createGoalEntity('Exercise 4 times this week'),
+  createGoalEntity('Read 20 pages daily'),
 ]
 
 export const sampleTasks: Task[] = [
   createTaskEntity({
-    title: 'Clarify top 3 priorities for today',
+    title: 'Pick top 3 priorities for today',
     priority: 'high',
     energy: 'deep',
     isTopThree: true,
     time: 'Today',
   }),
   createTaskEntity({
-    title: 'Deploy IndexedDB non-blocking persistence',
+    title: '45-minute focused work session',
     priority: 'high',
     energy: 'deep',
     isTopThree: true,
     time: 'Today',
   }),
   createTaskEntity({
-    title: 'Refine tactile haptics & command palette',
+    title: '30-minute workout or walk',
     priority: 'medium',
     energy: 'flow',
     isTopThree: true,
     time: 'Today',
   }),
   createTaskEntity({
-    title: 'Review evening metacognitive review log',
+    title: 'Plan tomorrow before winding down',
     priority: 'low',
     energy: 'quick',
     isTopThree: false,
-    time: 'Tomorrow',
+    time: 'Evening',
   }),
 ]
 
