@@ -9,17 +9,18 @@
   min-width: 0;
   box-sizing: border-box;
   overflow: hidden;
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  background-size: 200% 200%;
-  animation: zuariGradientShift 14s ease infinite;
+  background-color: rgba(14, 16, 26, 0.45) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  background-size: 220% 220% !important;
+  animation: zuariGradientShift 12s ease infinite;
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 
   &:hover {
-    border-color: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.24) !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
   }
 }
 
@@ -31,17 +32,17 @@
 }
 
 .zuari-gradient-ember {
-  background-image: linear-gradient(135deg, rgba(255, 87, 34, 0.14), rgba(18, 18, 28, 0.72), rgba(255, 138, 80, 0.1));
+  background-image: linear-gradient(135deg, rgba(255, 87, 34, 0.22), rgba(18, 18, 28, 0.58), rgba(255, 138, 80, 0.16)) !important;
 }
 
 .zuari-gradient-indigo {
-  background-image: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(16, 18, 30, 0.74), rgba(168, 85, 247, 0.11));
+  background-image: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(16, 18, 30, 0.58), rgba(168, 85, 247, 0.18)) !important;
 }
 
 .zuari-gradient-emerald {
-  background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.13), rgba(14, 20, 26, 0.74), rgba(6, 182, 212, 0.1));
+  background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(14, 20, 26, 0.58), rgba(6, 182, 212, 0.16)) !important;
 }
 
 .zuari-gradient-cyan {
-  background-image: linear-gradient(135deg, rgba(56, 189, 248, 0.13), rgba(15, 18, 28, 0.74), rgba(99, 102, 241, 0.1));
+  background-image: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(15, 18, 28, 0.58), rgba(99, 102, 241, 0.16)) !important;
 }
