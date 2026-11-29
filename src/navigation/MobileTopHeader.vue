@@ -1,48 +1,36 @@
 <script setup lang="ts">
 /**
- * MobileTopHeader — Android Native / Mobile Top App Bar
- * Displays active department branding, safe-area top inset, and quick actions.
+ * MobileTopHeader — Minimal auto-hiding top brand bar
+ * Visible on launch at top, hides smoothly on scroll down.
  */
-import { computed } from 'vue'
-import { Search, BrainCircuit, Cloud } from 'lucide-vue-next'
-import { NAV_TABS, type NavTab } from '@/navigation/navConfig'
+import { ref, onMounted, onUnmounted } from 'vue'
+import { BrainCircuit } from 'lucide-vue-next'
 import { useTasksStore } from '@/store/tasks'
-import { useUiStore } from '@/store/ui'
-import EveningAuditModal from '@/components/EveningAuditModal.vue'
 
 const tasksStore = useTasksStore()
-const uiStore = useUiStore()
+const isHidden = ref(false)
+let lastY = 0
 
-const currentTabInfo = computed<NavTab>(() => {
-  return NAV_TABS.find((t) => t.key === tasksStore.currentTab) ?? (NAV_TABS[0] as NavTab)
-})
-
-function openCommandPalette(): void {
-  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))
+function onScroll(): void {
+  const y = window.scrollY || document.documentElement.scrollTop || 0
+  if (y > 28 && y > lastY) {
+    isHidden.value = true
+  } else if (y < 16 || y < lastY - 8) {
+    isHidden.value = false
+  }
+  lastY = y
 }
+
+onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <header class="mobile-top-header">
-    <div class="header-left">
-      <div class="brand-glyph" @click="tasksStore.setTab('dashboard')">
-        <BrainCircuit :size="16" class="text-ember" />
-      </div>
-      <div class="tab-crumb">
-        <span class="tab-title">Mindset Machine</span>
-      </div>
-    </div>
-
-    <div class="header-right">
-      <button
-        @click="uiStore.toggleCloudDrawer()"
-        class="btn-mobile-search"
-        aria-label="Cloud & AI Drawer"
-        type="button"
-      >
-        <Cloud :size="15" />
-      </button>
-    </div>
+  <header class="mobile-top-header" :class="{ 'is-hidden': isHidden }">
+    <button class="brand-center" @click="tasksStore.setTab('dashboard')" type="button">
+      <BrainCircuit :size="16" class="text-ember" />
+      <span class="tab-title">Mindset Machine</span>
+    </button>
   </header>
 </template>
 
@@ -57,68 +45,37 @@ function openCommandPalette(): void {
   z-index: 150;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   padding: max(10px, env(safe-area-inset-top, 0px)) 14px 10px;
-  background: rgba(6, 7, 10, 0.92);
+  background: rgba(6, 7, 10, 0.84);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
+  transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1), opacity 240ms ease;
 
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  .brand-glyph {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: $radius-xs;
-    background: rgba(255, 87, 34, 0.12);
-    border: 1px solid rgba(255, 87, 34, 0.28);
-    cursor: pointer;
-  }
-
-  .tab-crumb {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    .tab-icon {
-      color: $color-text-dim;
-    }
-    .tab-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-    }
+  &.is-hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
-.header-right {
-  display: flex;
+.brand-center {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 4px 10px;
+  cursor: pointer;
+}
 
-  .btn-mobile-search {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: $radius-xs;
-    color: $color-text-dim;
-    cursor: pointer;
-    &:active {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-  }
+.tab-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
 }
 
 .text-ember {

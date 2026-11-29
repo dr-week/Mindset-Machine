@@ -6,6 +6,7 @@
  */
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useTasksStore } from '@/store/tasks'
+import { useViewportLayout } from '@/composables/useViewportLayout'
 import UndoToastNotification from '@/components/dashboard/UndoToastNotification.vue'
 
 // Dashboard tab views
@@ -27,6 +28,7 @@ import VaultView from '@/components/vault/VaultView.vue'
 import AssistantView from '@/components/assistant/AssistantView.vue'
 
 const tasksStore = useTasksStore()
+const { containerMaxWidth } = useViewportLayout()
 const executionQueueRef = ref<InstanceType<typeof ExecutionQueueCard> | null>(null)
 
 function handleKeydown(e: KeyboardEvent) {
@@ -112,14 +114,15 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 }
 
 .view-canvas {
-  max-width: 1200px;
+  max-width: v-bind(containerMaxWidth);
   width: 100%;
   margin: 0 auto;
-  padding: 20px 24px 60px;
+  padding: 16px 14px 60px;
+  box-sizing: border-box;
   flex: 1;
 
   @media (max-width: 899px) {
-    padding: 12px 14px calc(76px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 0 calc(76px + env(safe-area-inset-bottom, 0px));
   }
 }
 

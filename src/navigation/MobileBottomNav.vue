@@ -89,15 +89,16 @@ function selectTab(key: Parameters<typeof tasksStore.setTab>[0]) {
   color: rgba(255, 255, 255, 0.4);
   cursor: pointer;
   position: relative;
-  transition: color 150ms ease;
+  transition: color 180ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background 220ms ease;
   -webkit-tap-highlight-color: transparent;
 
-  &:active { opacity: 0.7; }
+  &:active { opacity: 0.75; transform: scale(0.93); }
 
   &.active {
     color: #ff7a45;
     text-shadow: 0 0 12px rgba(255, 87, 34, 0.55);
     background: radial-gradient(circle at 50% 0%, rgba(255, 87, 34, 0.16), transparent 72%);
+    .tab-icon { transform: translateY(-2px) scale(1.08); transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1); }
     .tab-indicator {
       opacity: 1;
       transform: translateX(-50%) scaleX(1);
