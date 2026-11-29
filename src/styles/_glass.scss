@@ -39,6 +39,23 @@ body::before {
   background-size: 220% 220% !important;
   animation: zuariGradientShift 10s ease infinite;
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+
+  :deep(> header),
+  :deep(.card-header) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  :deep(h2),
+  :deep(h3) {
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
