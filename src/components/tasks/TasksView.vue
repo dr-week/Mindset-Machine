@@ -31,16 +31,13 @@ const completedCount = computed(() => tasksStore.completedTasks.length)
 </script>
 
 <template>
-  <div class="tasks-view zuari-card">
+  <div class="tasks-view zuari-card zuari-glass-surface zuari-gradient-emerald">
     <div class="tasks-header">
       <div class="header-left">
         <div class="glyph-pill">
           <CheckSquare :size="20" class="text-ember" />
         </div>
-        <div>
-          <h2 class="view-title">Autonomous Execution Stream</h2>
-          <p class="view-subtitle">High-leverage tasks categorized by priority & neuro-cognitive energy load.</p>
-        </div>
+        <h2 class="view-title">Focus Tasks</h2>
       </div>
 
       <div class="header-stats">
@@ -54,7 +51,7 @@ const completedCount = computed(() => tasksStore.completedTasks.length)
           <Eraser :size="13" />
           <span>Sweep ({{ completedCount }})</span>
         </button>
-        <span class="stat-pill">{{ uncompletedCount }} Active Queue</span>
+        <span class="stat-pill">{{ uncompletedCount }} Active</span>
       </div>
     </div>
 
@@ -71,7 +68,7 @@ const completedCount = computed(() => tasksStore.completedTasks.length)
 
     <div class="task-stream">
       <div v-if="filteredList.length === 0" class="empty-stream">
-        <p>No actions in this stream filter. Add one above or select another view.</p>
+        <p>No tasks here. Add one above.</p>
       </div>
 
       <TaskItemCard
