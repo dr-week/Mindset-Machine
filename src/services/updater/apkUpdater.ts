@@ -62,7 +62,10 @@ export async function checkApkUpdate(): Promise<ApkCheckResult> {
 }
 
 export async function downloadAndInstallApk(metadata?: ApkReleaseMetadata | null): Promise<boolean> {
-  const url = APK_DOWNLOAD_URL
+  const url =
+    metadata?.version && metadata?.apkFileName
+      ? `https://github.com/dr-week/Mindset-Machine/releases/download/v${metadata.version}/${metadata.apkFileName}`
+      : APK_DOWNLOAD_URL
   if (Capacitor.getPlatform() === 'android') {
     window.open(url, '_system')
     if (metadata?.version) {

@@ -157,8 +157,12 @@ def main() -> int:
     PUBLIC_DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
     DIST_RELEASE_DIR.mkdir(parents=True, exist_ok=True)
 
-    target_public_apk = PUBLIC_DOWNLOAD_DIR / "mindset-machine-release.apk"
-    target_dist_apk = DIST_RELEASE_DIR / "mindset-machine-release.apk"
+    pkg_data = json.loads((ROOT_DIR / "package.json").read_text(encoding="utf-8"))
+    app_version = os.environ.get("APP_VERSION_NAME", "").strip() or pkg_data.get("version", "1.0.0")
+    apk_filename = f"mindset-machine-v{app_version}.apk"
+
+    target_public_apk = PUBLIC_DOWNLOAD_DIR / apk_filename
+    target_dist_apk = DIST_RELEASE_DIR / apk_filename
 
     shutil.copyfile(apk_to_package, target_public_apk)
     shutil.copyfile(apk_to_package, target_dist_apk)

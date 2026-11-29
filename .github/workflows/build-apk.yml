@@ -68,7 +68,7 @@ jobs:
         with:
           name: mindset-machine-release-bundle
           path: |
-            public/download/mindset-machine-release.apk
+            public/download/mindset-machine-*.apk
             public/download/mindset-machine-extension.zip
             public/download/release-metadata.json
             public/download/extension-metadata.json
@@ -78,7 +78,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            public/download/mindset-machine-release.apk
+            public/download/mindset-machine-*.apk
             public/download/mindset-machine-extension.zip
             public/download/release-metadata.json
             public/download/extension-metadata.json
