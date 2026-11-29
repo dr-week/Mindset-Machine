@@ -73,27 +73,35 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 <style lang="scss" scoped>
 @use '@/styles/variables' as *;
 
-.dashboard-universe { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.dashboard-universe { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; max-width: 100%; overflow-x: hidden; box-sizing: border-box; }
 
 .bento-grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 16px;
   max-width: var(--mm-content-max-w, 1360px);
   width: 100%;
   margin: 0 auto;
   padding: 20px 24px 60px;
+  box-sizing: border-box;
 
   @media (max-width: 899px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+    gap: 10px;
+    padding: 10px 12px calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (max-width: 960px) and (orientation: landscape) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 860px;
     gap: 12px;
-    padding: 12px 14px calc(76px + env(safe-area-inset-bottom, 0px));
   }
 }
 
-.bento-col-7 { grid-column: span 7; }
-.bento-col-5 { grid-column: span 5; }
-.bento-col-12 { grid-column: span 12; }
+.bento-col-7 { grid-column: span 7; min-width: 0; }
+.bento-col-5 { grid-column: span 5; min-width: 0; }
+.bento-col-12 { grid-column: span 12; min-width: 0; }
 
 @media (max-width: 899px) {
   .bento-col-7,
