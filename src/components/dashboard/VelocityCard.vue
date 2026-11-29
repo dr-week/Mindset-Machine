@@ -1,17 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { TrendingUp } from 'lucide-vue-next'
 import { useTasksStore } from '@/store/tasks'
-import BiometricTelemetryStrip from '@/components/dashboard/BiometricTelemetryStrip.vue'
 import VelocityRadialGauge from './VelocityRadialGauge.vue'
-import VelocityCognitiveLoad from './VelocityCognitiveLoad.vue'
-import VelocityConsistencyGrid from './VelocityConsistencyGrid.vue'
 
 const tasksStore = useTasksStore()
-
-const deepCount = computed(() => tasksStore.tasks.filter((t) => t.energy === 'deep' && !t.completed).length)
-const flowCount = computed(() => tasksStore.tasks.filter((t) => t.energy === 'flow' && !t.completed).length)
-const quickCount = computed(() => tasksStore.tasks.filter((t) => t.energy === 'quick' && !t.completed).length)
 </script>
 
 <template>
@@ -45,26 +37,6 @@ const quickCount = computed(() => tasksStore.tasks.filter((t) => t.energy === 'q
         <span class="m-label">GOALS</span>
       </div>
     </div>
-
-    <VelocityCognitiveLoad
-      :deep-count="deepCount"
-      :flow-count="flowCount"
-      :quick-count="quickCount"
-    />
-
-    <BiometricTelemetryStrip
-      :biometrics="tasksStore.biometrics"
-      :is-pairing-wearable="tasksStore.isPairingWearable"
-      :syncing-health="tasksStore.syncingHealth"
-      @pair-wearable="tasksStore.pairWearableDevice()"
-      @disconnect-wearable="tasksStore.disconnectWearable()"
-      @sync-health="tasksStore.syncHealthData()"
-    />
-
-    <VelocityConsistencyGrid
-      :grid="tasksStore.dailyConsistencyGrid"
-      :completed-count="tasksStore.completedTasks.length"
-    />
   </section>
 </template>
 

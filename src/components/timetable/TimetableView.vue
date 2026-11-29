@@ -53,16 +53,13 @@ function handleAddBlock(payload: {
 </script>
 
 <template>
-  <div class="full-bento-card timetable-canvas zuari-card">
+  <div class="full-bento-card timetable-canvas zuari-card zuari-glass-surface zuari-gradient-cyan">
     <div class="full-top">
       <div class="title-with-icon">
         <Clock :size="18" class="text-ember" />
-        <div>
-          <h2>Circadian Timetable & Time Blocks</h2>
-          <p class="subtitle-artistic">Align deep human intellect with biological peaks and uninterrupted focus sanctuaries.</p>
-        </div>
+        <h2>Daily Routine</h2>
       </div>
-      <span class="box-counter">{{ tasksStore.timetable.length }} scheduled blocks</span>
+      <span class="box-counter">{{ tasksStore.timetable.length }} blocks</span>
     </div>
 
     <!-- Active Focus Hero Card (if currently within a block) -->
