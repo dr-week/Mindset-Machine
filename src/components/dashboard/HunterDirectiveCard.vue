@@ -13,7 +13,7 @@ const tasksStore = useTasksStore()
     <div class="directive-content">
       <div class="badge-spark">
         <Sparkles :size="12" class="text-ember" />
-        <span>AI DIRECTIVE</span>
+        <span>FOCUS</span>
       </div>
       <p class="directive-quote">“{{ tasksStore.aiMotivation }}”</p>
     </div>
@@ -35,7 +35,7 @@ const tasksStore = useTasksStore()
         type="button"
       >
         <Zap :size="13" />
-        <span>{{ tasksStore.loadingAi ? 'Synthesizing...' : 'Predict Next Moves' }}</span>
+        <span>{{ tasksStore.loadingAi ? 'Loading...' : 'Predict' }}</span>
       </button>
     </div>
   </section>

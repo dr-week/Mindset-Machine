@@ -19,11 +19,11 @@ const quickCount = computed(() => tasksStore.tasks.filter((t) => t.energy === 'q
     <div class="box-header">
       <div class="title-with-icon">
         <TrendingUp :size="15" class="text-ember" />
-        <span class="box-title">Velocity Index</span>
+        <span class="box-title">Velocity</span>
       </div>
       <span class="box-tag zuari-badge" data-variant="accent">
         <span class="zuari-badge-dot"></span>
-        {{ tasksStore.dailyExecutionEfficiency }}% EFFICIENCY
+        {{ tasksStore.dailyExecutionEfficiency }}% EFF.
       </span>
     </div>
 

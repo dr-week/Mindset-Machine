@@ -17,7 +17,7 @@ describe('DashboardView — Tab Router & Bento Grid', () => {
   it('renders the bento grid with core cards by default', () => {
     const wrapper = mount(DashboardView)
     expect(wrapper.find('.bento-grid').exists()).toBe(true)
-    expect(wrapper.text()).toContain('Velocity Index')
+    expect(wrapper.text()).toContain('Velocity')
     expect(wrapper.text()).toContain('Execution Queue')
   })
 
