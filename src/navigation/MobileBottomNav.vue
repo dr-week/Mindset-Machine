@@ -95,8 +95,13 @@ function selectTab(key: Parameters<typeof tasksStore.setTab>[0]) {
   &:active { opacity: 0.7; }
 
   &.active {
-    color: #ff5722;
-    .tab-indicator { opacity: 1; transform: scaleX(1); }
+    color: #ff7a45;
+    text-shadow: 0 0 12px rgba(255, 87, 34, 0.55);
+    background: radial-gradient(circle at 50% 0%, rgba(255, 87, 34, 0.16), transparent 72%);
+    .tab-indicator {
+      opacity: 1;
+      transform: translateX(-50%) scaleX(1);
+    }
   }
 }
 
