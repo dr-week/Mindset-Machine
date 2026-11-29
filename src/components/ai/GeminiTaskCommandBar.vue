@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Sparkles, Send } from 'lucide-vue-next'
+import { Send } from 'lucide-vue-next'
 import { runGeminiTaskCommand } from '@/services/ai/geminiTaskAgent'
 
 const prompt = ref('')
@@ -25,17 +25,16 @@ async function handleRun(): Promise<void> {
 <template>
   <section class="gemini-cmd-bar zuari-glass-surface zuari-gradient-indigo">
     <form class="cmd-form" @submit.prevent="handleRun">
-      <Sparkles :size="15" class="cmd-icon" />
       <input
         v-model="prompt"
         type="text"
+        enterkeyhint="send"
         class="cmd-input"
         placeholder="Ask Gemini to add, complete, or update tasks..."
         :disabled="running"
       />
-      <button type="submit" class="cmd-btn" :disabled="running">
-        <Send :size="13" />
-        <span>{{ running ? 'Running' : 'Run' }}</span>
+      <button type="submit" class="cmd-btn" :disabled="running" aria-label="Send">
+        <Send :size="15" />
       </button>
     </form>
     <p v-if="feedback" class="cmd-feedback">{{ feedback }}</p>
