@@ -59,7 +59,11 @@ function handleApplyPlan(): void {
     <div v-if="plan" class="plan-preview">
       <p class="plan-summary">{{ plan.focusSummary }}</p>
       <ul class="plan-list">
-        <li v-for="(t, i) in plan.tasks" :key="i">{{ t.title }}</li>
+        <li v-for="(t, i) in plan.tasks" :key="i">
+          <span v-if="t.slot" class="slot-pill">{{ t.slot }}</span>
+          <strong>{{ t.title }}</strong>
+          <span v-if="t.why" class="why-text"> — {{ t.why }}</span>
+        </li>
       </ul>
       <button @click="handleApplyPlan" :disabled="applied" class="btn-apply" type="button">
         <Check :size="13" />
@@ -77,6 +81,8 @@ function handleApplyPlan(): void {
 .btn-gen, .btn-apply { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; min-height: 36px; color: #fff; background: #ff5722; border: 1px solid #ff7a45; }
 .plan-preview { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.1); }
 .plan-summary { margin: 0; font-size: 11.5px; color: rgba(255,255,255,0.85); }
-.plan-list { margin: 0; padding-left: 16px; font-size: 11.5px; color: rgba(255,255,255,0.75); }
+.plan-list { margin: 0; padding-left: 16px; font-size: 11.5px; color: rgba(255,255,255,0.85); display: flex; flex-direction: column; gap: 4px; }
+.slot-pill { font-size: 10px; font-weight: 700; color: #ff7a45; margin-right: 5px; }
+.why-text { font-size: 10.5px; color: rgba(255,255,255,0.62); }
 .text-ember { color: #ff5722; }
 </style>

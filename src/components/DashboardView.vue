@@ -14,7 +14,7 @@ import HunterDirectiveCard from '@/components/dashboard/HunterDirectiveCard.vue'
 import VelocityCard from '@/components/dashboard/VelocityCard.vue'
 import ExecutionQueueCard from '@/components/dashboard/ExecutionQueueCard.vue'
 import VisionDirectivesCard from '@/components/dashboard/VisionDirectivesCard.vue'
-import AiSuggestionsCard from '@/components/dashboard/AiSuggestionsCard.vue'
+import FocusResetCard from '@/components/dashboard/FocusResetCard.vue'
 import GeminiTaskCommandBar from '@/components/ai/GeminiTaskCommandBar.vue'
 
 // View tabs
@@ -53,6 +53,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
         <VelocityCard class="bento-col-5 zuari-glass-surface zuari-gradient-cyan" />
         <ExecutionQueueCard ref="executionQueueRef" class="bento-col-7 zuari-glass-surface zuari-gradient-emerald" />
         <VisionDirectivesCard class="bento-col-5 zuari-glass-surface zuari-gradient-amber" />
+        <FocusResetCard class="bento-col-12 zuari-glass-surface zuari-gradient-indigo" />
       </main>
       <main v-else-if="tasksStore.currentTab === 'ai'"        key="ai"        class="view-canvas"><AssistantView /></main>
       <main v-else-if="tasksStore.currentTab === 'tasks'"     key="tasks"     class="view-canvas"><TasksView /></main>
